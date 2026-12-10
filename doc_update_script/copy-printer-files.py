@@ -7,11 +7,11 @@ from urllib.parse import urlparse
 
 # Directories
 script_dir = os.path.dirname(os.path.realpath(__file__))
-config_file = os.path.join(script_dir, 'config_v2.yaml')
-website_dir = os.path.join(script_dir, '../website/src/content/docs/printers_v2')
+docs_dir = os.path.join(script_dir, '../src/content/docs')
 
-# Make sure the website directory exists
-os.makedirs(website_dir, exist_ok=True)
+# Seasons whose journals are still being synced. Each reads config_<version>.yaml
+# and writes to src/content/docs/printers_<version>/. Finished seasons are left as-is.
+ACTIVE_VERSIONS = ['v3']
 
 #rewrite relative image paths to reference the github cdn instead
 #this implementation is somewhat hacky with using regex to parse markdown
@@ -37,7 +37,7 @@ def rewrite_image_urls(text, url):
     return re.sub(urls_regex, regex_callback, text)
 
 # Function to download a markdown file and create metadata within the file
-def download_and_create_metadata(url, title, description, project_name, file_name):
+def download_and_create_metadata(url, title, description, project_name, file_name, website_dir):
     # If file_name is provided in the config, use it; otherwise, use the basename of the URL
     if file_name:
         filename = file_name
@@ -70,9 +70,9 @@ repository: "{url}"
         print(f"Failed to download {filename} from {url}. Status code: {response.status_code}")
 
 # Parse the config.yaml file
-def parse_config(config_file):
+def parse_config(config_file, website_dir):
     with open(config_file, 'r') as f:
-        config = yaml.safe_load(f)
+        config = yaml.safe_load(f) or {}
     
     # Iterate over each project in the YAML file
     for project_name, project_info in config.items():
@@ -81,21 +81,24 @@ def parse_config(config_file):
         repository = project_info.get('repository')
         file_name = project_info.get('file_name', None)  # Default to None if not provided
 
-        if not file_name.endswith('.md'):
+        if file_name and not file_name.endswith('.md'):
             print(f"Skipping project {project_name} due to invalid file name")
             continue
         if title and description and repository:
-            download_and_create_metadata(repository, title, description, project_name, file_name)
+            download_and_create_metadata(repository, title, description, project_name, file_name, website_dir)
         else:
             print(f"Skipping project {project_name} due to missing required fields")
 
 # Main function to execute the script
 def main():
-    if not os.path.isfile(config_file):
-        print(f"Error: {config_file} not found.")
-        return
-    
-    parse_config(config_file)
+    for version in ACTIVE_VERSIONS:
+        config_file = os.path.join(script_dir, f'config_{version}.yaml')
+        website_dir = os.path.join(docs_dir, f'printers_{version}')
+        if not os.path.isfile(config_file):
+            print(f"Error: {config_file} not found.")
+            continue
+        os.makedirs(website_dir, exist_ok=True)
+        parse_config(config_file, website_dir)
     print("Finished processing printer files.")
 
 if __name__ == '__main__':

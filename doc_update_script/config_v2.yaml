@@ -72,5 +72,5 @@ DAVID:
 Cartesian Gantry Slinger:
     title: "CartesianGSlinger"
     description: "Slinging gantrys and not beds"
-    repository: "https://github.com/firesareba/Cartesian-Gantry-Slinger/blob/main/journal.md"
+    repository: "https://raw.githubusercontent.com/firesareba/Cartesian-Gantry-Slinger/refs/heads/main/journal.md"
     file_name: Cartesian-Gantry-Slinger.md

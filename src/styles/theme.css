@@ -1,0 +1,97 @@
+/*
+ * Shared Tailwind theme + paper background for the landing page and the Starlight docs.
+ * Imported by global.css (landing) and docs.css (Starlight); not an entry point on its own.
+ */
+
+/* `static` so every token is emitted as a CSS variable: docs.css reads them in plain CSS */
+@theme static {
+    --font-sans: "Poppins", system-ui, sans-serif;
+
+    --color-paper: #f4efe4;
+    --color-paper-shade: #e9e2d2;
+    --color-paper-glow: rgb(255 252 240 / 0.7);
+    --color-paper-warm: rgb(214 196 160 / 0.25);
+    --color-ink: #2b2620;
+    --color-dot: rgb(60 50 35 / 0.18);
+    --color-card: #fcf9eb;
+    --color-placeholder: #d9d9d9;
+    --color-berry: #922d50;
+    --color-ocean: #005784;
+    --color-night: #202020;
+    --color-night-card: #212121;
+    --color-photo-border: #fff;
+    --color-photo-shadow: rgb(43 38 32 / 0.45);
+    --color-photo-shadow-lift: rgb(43 38 32 / 0.55);
+
+    --container-content: 1048px;
+
+    --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* page column: the content width, with 1.5rem of air on each side on small screens */
+@utility page-width {
+    width: min(var(--container-content), 100% - 3rem);
+    margin-inline: auto;
+}
+
+/* for rules that only make sense with a mouse (Tailwind's hover: already implies this) */
+@custom-variant can-hover (@media (hover: hover));
+
+/* Unlayered on purpose: these must beat Starlight's own (layered) theme. */
+
+:root {
+    color-scheme: light;
+    --dot-size: 1.2px;
+    --dot-gap: 22px;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-paper: #1d1b18;
+    --color-paper-shade: #121110;
+    --color-paper-glow: rgb(255 240 210 / 0.05);
+    --color-paper-warm: rgb(120 95 60 / 0.12);
+    --color-ink: #ece4d4;
+    --color-dot: rgb(240 228 205 / 0.13);
+    --color-card: #26231f;
+    --color-placeholder: #3a3630;
+    /* soft cream instead of pure white so the frames don't glare on dark paper */
+    --color-photo-border: #e3d9c6;
+    --color-photo-shadow: rgb(0 0 0 / 0.6);
+    --color-photo-shadow-lift: rgb(0 0 0 / 0.7);
+}
+
+html {
+    min-height: 100%;
+    background-color: var(--color-paper);
+    background-image:
+    /* dot grid */
+        radial-gradient(
+            circle,
+            var(--color-dot) var(--dot-size),
+            transparent calc(var(--dot-size) + 0.6px)
+        ),
+        /* soft warm blotches so the paper isn't flat */
+        radial-gradient(
+                ellipse at 15% 10%,
+                var(--color-paper-glow),
+                transparent 55%
+            ),
+        radial-gradient(
+            ellipse at 85% 90%,
+            var(--color-paper-warm),
+            transparent 60%
+        ),
+        /* gentle vignette toward the edges */
+        radial-gradient(
+                ellipse at center,
+                transparent 55%,
+                var(--color-paper-shade) 100%
+            );
+    background-size:
+        var(--dot-gap) var(--dot-gap),
+        100% 100%,
+        100% 100%,
+        100% 100%;
+    background-attachment: fixed;
+}

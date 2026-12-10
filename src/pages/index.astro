@@ -1,0 +1,347 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import photo1 from "../assets/hero/photo-1.png";
+import photo2 from "../assets/hero/photo-2.png";
+import photo3 from "../assets/hero/photo-3.png";
+import ukEdition from "../assets/uk-edition.png";
+import tuneImage from "../assets/steps/tune.png";
+import expoImage from "../assets/steps/expo.png";
+import signature from "../assets/signature.png";
+
+const youtubeId = "5G_g6yMLbMs";
+
+/* Three printer photos fanned out beside the intro.
+   With a mouse, hovering a photo for a moment lifts it out of the stack. */
+const photo = [
+    "absolute block object-cover border-3 border-photo-border rounded-2xl shadow-xl",
+    "can-hover:pointer-events-auto can-hover:transition can-hover:duration-300 can-hover:ease-out",
+    "hover:z-3 hover:scale-110 hover:-translate-y-2 hover:shadow-2xl hover:delay-200",
+    "motion-reduce:transition-none!",
+].join(" ");
+
+/* both signup controls share a height and corner; the buttons share hover/focus */
+const control = "h-14 rounded-md text-2xl";
+const button =
+    "text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+
+/* steps fill column by column, so they're numbered to keep the reading order */
+const step =
+    "flex flex-col gap-3 border border-ink bg-card p-6 [counter-increment:step]";
+const stepTitle =
+    "text-center text-xl font-semibold text-balance before:tabular-nums before:content-[counter(step)_'._']";
+---
+
+<Layout>
+    <!-- leave a strip of the video section visible on first load.
+         Below 2xl the side gutter is narrower than the badge,
+         so the intro starts under it instead of beside it. -->
+    <section class="relative flex min-h-[calc(100svh-5rem)] flex-col pt-32 pb-8 lg:pt-36 2xl:pt-28">
+        <a
+            class="absolute top-10 left-0 w-36 lg:w-48 2xl:w-56"
+            href="https://hackclub.com"
+            aria-label="Hack Club"
+        >
+            <img
+                class="block h-auto w-full"
+                src="/images/hack-club-2026.svg"
+                alt=""
+                width="534"
+                height="207"
+            />
+        </a>
+
+        <!-- phones: fan, intro, steps stacked. lg+: intro (2 cols) beside the fan (1 col),
+             steps across the bottom; on wide screens the fan reaches into the right gutter -->
+        <div class="page-width grid grid-cols-1 gap-x-8 lg:grid-cols-3">
+            <div
+                class="pointer-events-none relative mb-6 aspect-3/2 w-full max-w-md self-center justify-self-center lg:col-start-3 lg:w-auto lg:justify-self-stretch lg:row-start-1 lg:mb-0 lg:max-w-none xl:-mr-16 2xl:-mr-40"
+                aria-hidden="true"
+            >
+                <Image
+                    class:list={[
+                        photo,
+                        "top-[15%] left-[6%] h-4/5 w-3/8 -rotate-12 can-hover:z-1 hover:-rotate-3",
+                    ]}
+                    src={photo1}
+                    alt=""
+                    widths={[240, 480]}
+                    sizes="240px"
+                />
+                <Image
+                    class:list={[
+                        photo,
+                        "top-[15%] right-[6%] h-3/4 w-3/8 rotate-12 can-hover:z-1 hover:rotate-3",
+                    ]}
+                    src={photo2}
+                    alt=""
+                    widths={[240, 480]}
+                    sizes="240px"
+                />
+                <Image
+                    class:list={[
+                        photo,
+                        "top-0 left-1/2 h-3/4 w-3/8 -translate-x-1/2 can-hover:z-2",
+                    ]}
+                    src={photo3}
+                    alt=""
+                    widths={[240, 480]}
+                    sizes="240px"
+                />
+            </div>
+
+            <div class="lg:col-span-2 lg:col-start-1 lg:row-start-1">
+                <!-- the margin leaves room for the "UK edition!" scribble under the fan -->
+                <h1 class="relative mt-12 w-fit text-6xl font-semibold md:text-8xl lg:mt-0">
+                    Infill
+                    <!-- hand-drawn "UK edition!" with its arrow pointing at the end of the title.
+                         Sized in em so it tracks the heading; the offsets place the arrow tip
+                         (ink starts 126px in / ends 1301px down in the 2360×1640 source)
+                         just above the last "l", as in the Figma. Change --size to rescale. -->
+                    <Image
+                        class="pointer-events-none absolute top-[calc(0.3875em_-_var(--size)*0.5513)] left-[calc(100%_-_var(--size)*0.0534)] h-auto w-(--size) max-w-none [--size:2.9em]"
+                        src={ukEdition}
+                        alt="UK edition!"
+                        widths={[360, 720]}
+                        sizes="360px"
+                    />
+                </h1>
+                <p class="mt-5 max-w-2xl text-lg leading-normal font-medium text-pretty md:text-2xl">
+                    Design your own 3D printer from scratch. Get funding from
+                    Hack Club to build it. Go to SMRRF 2027. Due March 1st, 2027
+                </p>
+
+                <div class="mt-6 flex flex-wrap gap-5">
+                    <form
+                        id="signup"
+                        class:list={[
+                            control,
+                            "flex w-sm max-w-full overflow-hidden border border-ink has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ink",
+                        ]}
+                        action="/api/signup"
+                        method="post"
+                    >
+                        <label class="sr-only" for="email">
+                            Email
+                        </label>
+                        <input
+                            class="min-w-0 flex-1 bg-card px-4 text-lg text-ink placeholder:text-ink/65 focus-visible:bg-white focus-visible:outline-none"
+                            id="email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            placeholder="email"
+                            required
+                        />
+                        <!-- honeypot: off-screen, not display:none, so naive bots still fill it -->
+                        <input
+                            class="absolute -left-[9999px] size-px opacity-0"
+                            name="company"
+                            tabindex="-1"
+                            autocomplete="off"
+                            aria-hidden="true"
+                        />
+                        <button
+                            class:list={[
+                                button,
+                                "w-32 flex-none cursor-pointer bg-berry focus-visible:-outline-offset-4 focus-visible:outline-white disabled:cursor-default disabled:filter-none!",
+                            ]}
+                            type="submit"
+                        >
+                            sign up!
+                        </button>
+                    </form>
+                    <!-- on phones both controls get one width so they stack as a column -->
+                    <a
+                        class:list={[
+                            control,
+                            button,
+                            "grid w-sm max-w-full place-items-center bg-ocean no-underline sm:w-48",
+                        ]}
+                        href="/overview/getting-started/"
+                    >
+                        Info →
+                    </a>
+                </div>
+                <p
+                    id="signup-status"
+                    class="mt-2 min-h-6 text-base empty:invisible"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+            </div>
+
+            <!-- two short cards stacked on the left, two tall ones beside them; one column on phones -->
+            <ol class="mt-10 grid list-none gap-8 p-0 [counter-reset:step] md:grid-flow-col md:grid-cols-3 md:grid-rows-2 lg:col-span-3">
+                <li class={step}>
+                    <h2 class={stepTitle}>Design a 3D printer</h2>
+                    <p class="text-center text-lg text-pretty">
+                        Design a custom 3D printer from scratch
+                    </p>
+                </li>
+                <li class={step}>
+                    <h2 class={stepTitle}>Get funding to build it</h2>
+                    <p class="text-center text-lg text-pretty">
+                        Get up to $300 USD from Hack Club to build it!
+                    </p>
+                </li>
+                <li class:list={[step, "md:row-span-2"]}>
+                    <h2 class={stepTitle}>Tune it to work</h2>
+                    <p class="text-center text-lg text-pretty">
+                        Get your 3D printer printing a Benchy!
+                    </p>
+                    <Image
+                        class="block h-0 min-h-48 w-full flex-1 object-cover md:min-h-12"
+                        src={tuneImage}
+                        alt=""
+                        widths={[266]}
+                        sizes="266px"
+                    />
+                </li>
+                <li class:list={[step, "md:row-span-2"]}>
+                    <h2 class={stepTitle}>Exhibit at SMRRF!</h2>
+                    <p class="text-center text-lg text-pretty">
+                        Join our table at SMRRF 2027 to share your printer!
+                    </p>
+                    <Image
+                        class="block h-0 min-h-48 w-full flex-1 object-cover md:min-h-12"
+                        src={expoImage}
+                        alt=""
+                        widths={[266]}
+                        sizes="247px"
+                    />
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section
+        class="relative flex min-h-[75svh] items-center overflow-hidden bg-black py-20 text-white"
+        id="story"
+    >
+        <video
+            id="story-bg"
+            class="absolute inset-0 size-full object-cover brightness-50"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+        >
+            <source src="/video/bg_video.mp4" type="video/mp4" />
+        </video>
+        <div
+            class="absolute inset-0 size-full bg-black/20 bg-linear-to-r from-black/70 via-transparent to-black/70"
+            aria-hidden="true"
+        ></div>
+
+        <div class="page-width relative flex flex-col-reverse gap-8 lg:flex-row lg:items-stretch">
+            <div class="flex min-w-0 flex-1 items-center bg-night-card/75 rounded-xl p-6">
+                <iframe
+                    class="block aspect-video w-full border-0"
+                    src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+                    title="He Designed His Own 3D Printer...at 14 y/o"
+                    loading="lazy"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                ></iframe>
+            </div>
+            <aside class="flex flex-none flex-col gap-6 bg-night-card/75 rounded-xl px-8 pt-8 text-xl leading-normal lg:w-80">
+                <p>This is our third year doing Infill!</p>
+                <p>Here’s a video of the very first that we ran</p>
+                <p>Make this the best one yet?</p>
+                <!-- signature sits at the bottom of the card, as in the Figma -->
+                <Image
+                    class="-mx-4 block h-auto w-[calc(100%+2rem)] max-w-80"
+                    src={signature}
+                    alt="Alex"
+                />
+            </aside>
+        </div>
+    </section>
+
+    <footer class="bg-night p-6 text-center text-white/50" id="footer">
+        <div class="page-width">
+            <p>
+                made with ♡ by{" "}
+                <a
+                    href="https://github.com/qcoral"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-white/50 hover:text-berry font-bold"
+                >
+                    alex ren
+                </a>
+                . 2026
+            </p>
+        </div>
+    </footer>
+</Layout>
+
+<script>
+    const form = document.querySelector<HTMLFormElement>("#signup");
+    const status =
+        document.querySelector<HTMLParagraphElement>("#signup-status");
+    form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input =
+            form.querySelector<HTMLInputElement>("input[name=email]")!;
+        const button = form.querySelector<HTMLButtonElement>("button")!;
+        const params = new URLSearchParams(location.search);
+        const source =
+            params.get("source") ||
+            params.get("utm_source") ||
+            params.get("ref") ||
+            "website";
+
+        button.disabled = true;
+        button.textContent = "signing up…";
+        if (status) status.textContent = "";
+        try {
+            const res = await fetch(form.action, {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify({
+                    email: input.value,
+                    source,
+                    company:
+                        form.querySelector<HTMLInputElement>(
+                            "input[name=company]",
+                        )?.value ?? "",
+                }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok)
+                throw new Error(
+                    data.error || "Something went wrong. Try again?",
+                );
+            form.reset();
+            button.textContent = "you're in!";
+            if (status)
+                status.textContent =
+                    "thank u!! will email with more details :)";
+            return;
+        } catch (err) {
+            button.disabled = false;
+            button.textContent = "sign up!";
+            if (status)
+                status.textContent =
+                    err instanceof Error ? err.message : String(err);
+        }
+    });
+
+    const video = document.querySelector<HTMLVideoElement>("#story-bg");
+    if (video) {
+        // play the background footage a little slower; default survives source reloads
+        video.defaultPlaybackRate = 0.75;
+        video.playbackRate = 0.75;
+
+        // respect reduced motion: don't loop the background video
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            video.removeAttribute("autoplay");
+            video.pause();
+        }
+    }
+</script>
