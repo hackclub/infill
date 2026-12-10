@@ -1,6 +1,6 @@
 # Infill
 
-[infill.hackclub.com](https://infill.hackclub.com)
+[orchard.hackclub.com](https://orchard.hackclub.com)
 
 Infill is a Hack Club YSWS: design your own 3D printer from scratch, get a grant for the parts, build and tune it until it prints, then bring it to the expo. This branch is the 2027 UK edition (v3).
 
@@ -20,11 +20,13 @@ Use the **raw** GitHub URL of your `JOURNAL.md`. A GitHub Action re-syncs journa
 
 ## Development
 
-The site is [Astro](https://astro.build) + [Starlight](https://starlight.astro.build), deployed on Vercel.
+The site is [Astro](https://astro.build) + [Starlight](https://starlight.astro.build), built with the Node adapter so it runs anywhere Node does.
 
 ```sh
 pnpm install
-pnpm dev
+pnpm dev          # local dev
+pnpm build        # static pages + server into dist/
+pnpm start        # serves dist/ (set HOST=0.0.0.0 and PORT in production)
 ```
 
 - `src/pages/index.astro`: landing page

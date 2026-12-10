@@ -50,9 +50,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return json({ ok: false, error: "That doesn't look like an email address." }, 400);
   }
 
-  // x-real-ip is set by Vercel and can't be spoofed by the client
+  // Behind a reverse proxy the socket address is the proxy's, so prefer the
+  // forwarded client IP. Only stored for spam review, never trusted for anything.
   const ip =
     request.headers.get("x-real-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
     (() => {
       try {
         return clientAddress;

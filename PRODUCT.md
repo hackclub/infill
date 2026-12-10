@@ -31,7 +31,7 @@ Infill is run by Alex Ren, a teen who designed and built Neutrino (a compact, po
 
 ## Capabilities and Constraints
 
-- Astro static site with Starlight docs, deployed on Vercel at infill.hackclub.com. Only `src/pages/api/*` runs server-side.
+- Astro static site with Starlight docs, built with the Node adapter and deployed at orchard.hackclub.com. Only `src/pages/api/*` runs server-side.
 - Rules from the docs: a $300 HCB grant that covers everything funded by HQ, including tax and shipping. Total printer value must stay under $500, excluding printed parts. Solo projects only, no teams. Owning a printer isn't required but is strongly recommended.
 - **Open:** the 2027 dates and SMRRF details. The schedule page still shows the 2026 RMRRF timeline and the landing page says "due April 10, 2026"; both are stale and must be updated, not reused.
 - **Open:** the footer copy is still the placeholder `FOOTERTEXT`.

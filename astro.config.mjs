@@ -1,13 +1,14 @@
 // @ts-check
 import { defineConfig, envField } from "astro/config";
 import starlight from "@astrojs/starlight";
-import vercel from "@astrojs/vercel";
+import node from "@astrojs/node";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://infill.hackclub.com",
-  // pages stay static; only src/pages/api/* (prerender = false) runs as a function
-  adapter: vercel(),
+  site: "https://orchard.hackclub.com",
+  // pages stay static; only src/pages/api/* (prerender = false) is server-rendered.
+  // `pnpm build && pnpm start` runs a standalone Node server (HOST/PORT env vars).
+  adapter: node({ mode: "standalone" }),
   vite: {
     plugins: [tailwindcss()],
   },
