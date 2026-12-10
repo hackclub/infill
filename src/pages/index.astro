@@ -1,9 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import photo1 from "../assets/hero/photo-1.png";
-import photo2 from "../assets/hero/photo-2.png";
-import photo3 from "../assets/hero/photo-3.png";
+import photo1 from "../assets/hero/left.png";
+import photo2 from "../assets/hero/right.png";
+import photo3 from "../assets/hero/center.png";
 import ukEdition from "../assets/uk-edition.png";
 import tuneImage from "../assets/steps/tune.png";
 import expoImage from "../assets/steps/expo.png";
@@ -297,7 +297,7 @@ const stepTitle =
             "website";
 
         button.disabled = true;
-        button.textContent = "signing up…";
+        // button.textContent = "signing up…";
         if (status) status.textContent = "";
         try {
             const res = await fetch(form.action, {
