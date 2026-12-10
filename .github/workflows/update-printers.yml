@@ -1,10 +1,24 @@
 name: Update Printers
 
+# Syncs printer journals listed in doc_update_script/config_v3.yaml into the
+# v3-uk branch. Note: GitHub only runs `schedule` triggers from the workflow
+# file on the repo's default branch, so the 30-minute cron fires only if this
+# file is also on the default branch (it always checks out and pushes v3-uk).
 on:
   schedule:
     - cron: "*/30 * * * *"  # Runs every 30 minutes
 
   workflow_dispatch:  # Allows manual trigger
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-printers
+  cancel-in-progress: false
+
+env:
+  TARGET_BRANCH: v3-uk
 
 jobs:
   update-printers:
@@ -12,39 +26,37 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v2
+      uses: actions/checkout@v4
+      with:
+        ref: ${{ env.TARGET_BRANCH }}
 
     - name: Set up Python environment
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.x'  # Specify the Python version to use
+        python-version: '3.x'
 
-    - name: Install dependencies in doc_script folder
+    - name: Install dependencies
+      working-directory: doc_update_script
       run: |
-        cd doc_update_script  # Change to the doc_script folder
         python -m pip install --upgrade pip
-        pip install -r requirements.txt  # Ensure this file is in the doc_script folder
+        pip install -r requirements.txt
 
     - name: Run the script to update printers
-      run: |
-        cd doc_update_script  # Change to the doc_script folder
-        python copy-printer-files.py  # Adjust path if necessary
+      working-directory: doc_update_script
+      run: python copy-printer-files.py
 
-    - name: Check for file changes and commit if needed
+    - name: Commit and push changes, if any
       run: |
-        cd doc_update_script
         git config --global user.name "infill bot"
         git config --global user.email "github-actions@github.com"
 
-        # Get list of changed files (comma-separated)
-        CHANGED_FILES="$(git diff --name-only | xargs -n1 basename | paste -sd "," -)"
-
         git add -A
-        git diff --cached --exit-code || (
-          if [ -z "$CHANGED_FILES" ]; then
-            git commit -m "Auto update printer files"
-          else
-            git commit -m "Auto update printer files. Modified: $CHANGED_FILES"
-          fi &&
-          git push origin main
-        )
+        if git diff --cached --quiet; then
+          echo "No changes."
+          exit 0
+        fi
+
+        # Staged files (new and modified), comma-separated
+        CHANGED_FILES="$(git diff --cached --name-only | xargs -n1 basename | paste -sd "," -)"
+        git commit -m "Auto update printer files. Modified: $CHANGED_FILES"
+        git push origin "HEAD:${TARGET_BRANCH}"
