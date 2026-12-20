@@ -1,9 +1,7 @@
 name: Update Printers
 
-# Syncs printer journals listed in doc_update_script/config_v3.yaml into the
-# v3-uk branch. Note: GitHub only runs `schedule` triggers from the workflow
-# file on the repo's default branch, so the 30-minute cron fires only if this
-# file is also on the default branch (it always checks out and pushes v3-uk).
+# Syncs printer journals listed in doc_update_script/config_v3.yaml into
+# src/content/docs/printers_v3/ on main.
 on:
   schedule:
     - cron: "*/30 * * * *"  # Runs every 30 minutes
@@ -18,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  TARGET_BRANCH: v3-uk
+  TARGET_BRANCH: main
 
 jobs:
   update-printers:

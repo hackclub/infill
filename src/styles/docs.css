@@ -1,0 +1,214 @@
+/*
+ * Tailwind entry for the Starlight docs, plus the theme matched to the landing page
+ * (paper, ink, ocean blue). Starlight's markup isn't ours, so the overrides below
+ * stay as plain CSS targeting its classes; Tailwind utilities work in MDX/components.
+ * No preflight here: Starlight ships its own reset.
+ */
+
+@layer base, starlight, theme, components, utilities;
+@import "@astrojs/starlight-tailwind";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "./theme.css";
+
+:root {
+  --sl-font: "Poppins", system-ui, sans-serif;
+  --sl-content-width: 50rem;
+  --sl-sidebar-pad-x: 1rem;
+  --sl-line-height: 1.7;
+
+  /* a touch larger than Starlight's defaults, closer to the landing page's voice */
+  --sl-text-body: var(--sl-text-base);
+  --sl-text-body-sm: var(--sl-text-sm);
+  --sl-text-h1: var(--sl-text-4xl);
+  --sl-text-h2: var(--sl-text-2xl);
+  --sl-text-h3: var(--sl-text-xl);
+  --sl-text-h4: var(--sl-text-lg);
+  --sl-text-h5: var(--sl-text-base);
+}
+
+/*
+ * Starlight's scale runs from --sl-color-white (strongest text) to --sl-color-black (page).
+ * Both ends are pinned to the landing page's ink and paper; the grays sit between them.
+ */
+:root,
+:root[data-theme="dark"] {
+  --sl-color-white: #f7f1e4;
+  --sl-color-gray-1: var(--color-ink);
+  --sl-color-gray-2: #d6ccba;
+  --sl-color-gray-3: #a69c8a;
+  --sl-color-gray-4: #6e6658;
+  --sl-color-gray-5: #403a32;
+  --sl-color-gray-6: #2b2723;
+  --sl-color-black: var(--color-paper);
+
+  --sl-color-accent-low: #0d2c3d;
+  --sl-color-accent: #2f86b5;
+  --sl-color-accent-high: #9fd0ec;
+}
+
+:root[data-theme="light"] {
+  --sl-color-white: var(--color-ink);
+  --sl-color-gray-1: #3a332a;
+  --sl-color-gray-2: #3a332a;
+  --sl-color-gray-3: #6b6254;
+  --sl-color-gray-4: #8f8574;
+  --sl-color-gray-5: #cfc5b1;
+  --sl-color-gray-6: #e6dece;
+  --sl-color-gray-7: var(--color-card); /* code block background */
+  --sl-color-black: var(--color-paper);
+
+  --sl-color-accent-low: #d3e5ee;
+  --sl-color-accent: var(--color-ocean);
+  --sl-color-accent-high: #003b5a;
+}
+
+:root {
+  --sl-color-hairline: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  --sl-color-hairline-light: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  --sl-color-hairline-shade: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  --sl-color-bg-inline-code: color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+
+/* let the dotted paper from tokens.css show through, like the landing page */
+body {
+  background: none;
+}
+
+/* header floats over scrolling content, so keep it mostly solid */
+.header {
+  background-color: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+@media (min-width: 50rem) {
+  .sidebar-pane {
+    background-color: transparent;
+  }
+}
+
+.site-title {
+  gap: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* square-ish 5px corners, like the landing page's buttons */
+site-search button[data-open-modal] {
+  border-radius: 5px;
+  background-color: color-mix(in srgb, var(--color-card) 70%, transparent);
+}
+
+.sidebar-content a[aria-current="page"] {
+  border-radius: 5px;
+}
+
+.sl-markdown-content :is(h1, h2, h3, h4, h5) {
+  font-weight: 600;
+}
+
+.sl-markdown-content a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sl-markdown-content a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sl-markdown-content hr {
+  border-color: var(--sl-color-hairline-shade);
+}
+
+/* ---------- reading column ---------- */
+
+/* solid paper behind the article so the dot grid doesn't sit under the text;
+   the dots stay on the sidebars, framing the column */
+.main-pane {
+  background-color: var(--color-paper);
+}
+
+@media (min-width: 72rem) {
+  :root {
+    --sl-content-pad-x: 3rem;
+  }
+}
+
+/* title and body read as one column: drop the divider and close the gap */
+.content-panel + .content-panel {
+  border-top: 0;
+}
+
+main > .content-panel:first-child {
+  padding-top: 2.5rem;
+  padding-bottom: 0.25rem;
+}
+
+main > .content-panel:last-child {
+  padding-bottom: 4rem;
+}
+
+#_top {
+  margin-top: 0;
+}
+
+/* ---------- rhythm inside the markdown ---------- */
+
+.sl-markdown-content {
+  --sl-content-gap-y: 1.1rem;
+}
+
+/* sections get clear air above, and hug the text they introduce */
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + :is(h2, h3) {
+  margin-top: 2.5rem;
+}
+
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + :is(h4, h5, h6) {
+  margin-top: 1.75rem;
+}
+
+.sl-markdown-content :is(h2, h3, h4, h5, h6) + * {
+  margin-top: 0.6rem;
+}
+
+.sl-markdown-content hr {
+  margin-block: 2.5rem;
+}
+
+.sl-markdown-content hr + * {
+  margin-top: 0;
+}
+
+/* bold lead-in lines (e.g. "**3. Add your journal**") work as mini headings in these docs */
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6, hr) + p:has(> strong:first-child) {
+  margin-top: 1.75rem;
+}
+
+/* ---------- "On this page" column ---------- */
+
+@media (min-width: 72rem) {
+  /* same width as the left sidebar instead of soaking up half the spare space */
+  .right-sidebar-container {
+    width: var(--sl-sidebar-width);
+  }
+
+  [data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto;
+    width: calc(100% - var(--sl-sidebar-width));
+  }
+
+  /* let the links use the column instead of Starlight's 25%-of-viewport cap */
+  .right-sidebar-panel {
+    padding-inline: 1.25rem 1rem;
+  }
+
+  .right-sidebar {
+    width: var(--sl-sidebar-width);
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: auto;
+    max-width: none;
+  }
+}
