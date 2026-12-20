@@ -1,0 +1,7 @@
+# Printer list for infill version 3 (2027, UK) - add your printers here!
+# Format:
+# Your Printer Name:
+#     title: "Your Printer Name"
+#     description: "Your Printer Description"
+#     repository: "https://raw.githubusercontent.com/user/repository_name/refs/heads/main/JOURNAL.md"
+#     file_name: your_printer_name.md

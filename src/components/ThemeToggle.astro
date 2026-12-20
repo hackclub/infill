@@ -1,0 +1,46 @@
+---
+const icon =
+  "[grid-area:1/1] size-[1.15rem] fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]";
+---
+
+<button
+  data-theme-toggle
+  class="fixed top-4 right-4 z-100 grid size-10 cursor-pointer place-items-center rounded-full border border-ink/20 bg-paper/80 p-0 text-ink transition-[border-color,scale] duration-150 ease-[ease] hover:border-ink/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-94"
+  type="button"
+  aria-label="Switch to dark mode"
+>
+  <!-- show the icon for the mode you'd switch to -->
+  <svg class:list={[icon, "hidden dark:block"]} viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.5" />
+    <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+  </svg>
+  <svg class:list={[icon, "dark:hidden"]} viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+  </svg>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]")!;
+  const root = document.documentElement;
+
+  const sync = () => {
+    const dark = root.dataset.theme === "dark";
+    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  };
+
+  button.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    localStorage.setItem("starlight-theme", next);
+    sync();
+  });
+
+  // follow the OS setting until the person picks one themselves
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    if (localStorage.getItem("starlight-theme")) return;
+    root.dataset.theme = e.matches ? "dark" : "light";
+    sync();
+  });
+
+  sync();
+</script>

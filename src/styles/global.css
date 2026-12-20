@@ -1,0 +1,6 @@
+/* Tailwind entry for the landing page (full Tailwind, preflight included). */
+@import "tailwindcss";
+@import "./theme.css";
+
+/* follow Starlight's data-theme attribute instead of prefers-color-scheme */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
