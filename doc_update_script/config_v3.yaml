@@ -5,3 +5,9 @@
 #     description: "Your Printer Description"
 #     repository: "https://raw.githubusercontent.com/user/repository_name/refs/heads/main/JOURNAL.md"
 #     file_name: your_printer_name.md
+
+paperclip:
+    title: "paperclip"
+    description: "A USB-C powered, dual supply, mini 3D printer!"
+    repository: "https://raw.githubusercontent.com/M0HID/paperclip/refs/heads/main/journal.md"
+    file_name: paperclip.md
