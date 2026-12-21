@@ -20,11 +20,20 @@
   /* a touch larger than Starlight's defaults, closer to the landing page's voice */
   --sl-text-body: var(--sl-text-base);
   --sl-text-body-sm: var(--sl-text-sm);
-  --sl-text-h1: var(--sl-text-4xl);
-  --sl-text-h2: var(--sl-text-2xl);
-  --sl-text-h3: var(--sl-text-xl);
+  --sl-text-h1: 2.25rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.3125rem;
   --sl-text-h4: var(--sl-text-lg);
   --sl-text-h5: var(--sl-text-base);
+}
+
+/* more room for big headings past phone width */
+@media (min-width: 50rem) {
+  :root {
+    --sl-text-h1: 2.875rem;
+    --sl-text-h2: 2rem;
+    --sl-text-h3: 1.4375rem;
+  }
 }
 
 /*
@@ -160,8 +169,12 @@ main > .content-panel:last-child {
 }
 
 /* sections get clear air above, and hug the text they introduce */
-.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + :is(h2, h3) {
-  margin-top: 2.5rem;
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + h2 {
+  margin-top: 3.25rem;
+}
+
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + h3 {
+  margin-top: 2.25rem;
 }
 
 .sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + :is(h4, h5, h6) {
@@ -211,4 +224,45 @@ main > .content-panel:last-child {
     width: auto;
     max-width: none;
   }
+}
+
+/* ---------- printer photos on the Printer ideas page ---------- */
+
+.printer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.75rem 1.25rem;
+}
+
+/* the grid gap does the spacing, not Starlight's sibling margins */
+.sl-markdown-content .printer-grid > div {
+  margin-top: 0;
+}
+
+.sl-markdown-content .printer-grid > div > p:nth-child(n) {
+  margin-top: 0.35rem;
+}
+
+.sl-markdown-content .printer-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+/* ---------- callout boxes (:::note, :::danger, ...) ---------- */
+
+/* same card look as the rest of the site instead of Starlight's bright colors */
+.sl-markdown-content .starlight-aside {
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: 5px;
+  background-color: var(--color-card);
+}
+
+.sl-markdown-content .starlight-aside__title {
+  color: var(--sl-color-white);
+}
+
+.sl-markdown-content .starlight-aside__icon {
+  display: none;
 }

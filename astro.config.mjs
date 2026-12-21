@@ -1,11 +1,15 @@
 // @ts-check
+import { existsSync, readdirSync } from "node:fs";
 import { defineConfig, envField } from "astro/config";
 import starlight from "@astrojs/starlight";
 import node from "@astrojs/node";
 import tailwindcss from "@tailwindcss/vite";
 
+const v3Dir = "./src/content/docs/printers_v3";
+const hasV3Printers = existsSync(v3Dir) && readdirSync(v3Dir).some((file) => /\.mdx?$/.test(file));
+
 export default defineConfig({
-  site: "https://orchard.hackclub.com",
+  site: "https://uk.infill.hackclub.com",
   // pages stay static; only src/pages/api/* (prerender = false) is server-rendered.
   // `pnpm build && pnpm start` runs a standalone Node server (HOST/PORT env vars).
   adapter: node({ mode: "standalone" }),
@@ -23,7 +27,11 @@ export default defineConfig({
       title: "Infill",
       logo: { src: "./src/assets/logo.png" },
       favicon: "/favicon-32.png",
-      head: [{ tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } }],
+      head: [
+        { tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } },
+        // Starlight sets the other share tags itself, but not an image
+        { tag: "meta", attrs: { property: "og:image", content: "https://uk.infill.hackclub.com/images/og.jpg" } },
+      ],
       customCss: [
         "@fontsource/poppins/400.css",
         "@fontsource/poppins/500.css",
@@ -43,14 +51,23 @@ export default defineConfig({
       },
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/hackclub/infill" }],
       sidebar: [
+        // pages in src/content/docs/overview are listed by hand: add new ones here
         {
-          label: "Overview",
-          items: [{ autogenerate: { directory: "overview" } }],
+          label: "Start here",
+          items: ["overview/getting-started", "overview/schedule", "overview/faq"],
         },
         {
-          label: "Printers (V3 UK)",
-          items: [{ autogenerate: { directory: "printers_v3" } }],
+          label: "Design your printer",
+          items: ["overview/prompts", "overview/designingtips", "overview/resources"],
         },
+        {
+          label: "Submit and build",
+          items: ["overview/journaling", "overview/submission-requirements", "overview/building"],
+        },
+        // hidden until the first V3 journal is synced, then shows up by itself
+        ...(hasV3Printers
+          ? [{ label: "Printers (V3 UK)", items: [{ autogenerate: { directory: "printers_v3" } }] }]
+          : []),
         {
           label: "Printers (V2)",
           collapsed: true,

@@ -1,40 +1,39 @@
 ---
-title: General outline
-description: how to get started
-sidebar:
-    order: 1
+title: Getting started
+description: How Infill works, from your first idea to showing off your printer at SMRRF
 ---
 
-Welcome to infill! In-_fill_ the gaps you see in 3D printing with your own printer design. I'm more or less modelling this based on my experience building [Neutrino](https://github.com/the-openary/neutrino), which is a compact, portable 3D printer I designed _from scratch_ for under $250 USD.
+Welcome to Infill! In-_fill_ the gaps you see in 3D printing with your own printer design.
 
-**Here's how to get started:**
+You design a 3D printer from scratch, Hack Club gives you **$300 USD** to build it, and you bring it to [SMRRF 2027](https://sanjaymortimerfoundation.org/smrrf2027) in Manchester. Anyone aged 13 to 18 can join, from anywhere in the world!
+
+| Step | When |
+| --- | --- |
+| [1. Set up](#1-set-up) | Today! |
+| [2. Design your printer](#2-design-your-printer) | Now until January 21st |
+| [3. Submit your design](#3-submit-your-design) | By **January 21st** |
+| [4. Build and tune it](#4-build-and-tune-it) | Working by **March 1st** |
+| [5. Go to SMRRF](#5-go-to-smrrf) | **March 6th-7th** |
 
 ---
 
-### 1. Setup
+## 1. Set up
 
-Before you start designing, you need to do a couple of steps:
+First, join #infill on the Slack. If you're not in the Slack already, enter your email on the [front page](/) and you'll get an invite.
 
-**1. Join the #infill channel on the slack**
-If you're not already in it, go back to the front page and enter your email. You should get an invite!
-
-**2. Set up your repository for your printer**
-
-Create a repository for your printer! You can use any git provider, but most people use GitHub.
-
-In this repository, create a file called JOURNAL.md - this will be where you keep track of your progress! Every single time you work on your printer, you should quickly jot down what you did and total hours spent. The top of the file MUST include the following info:
+Then make a repository for your printer. You can use any git provider, but most people use GitHub. Add a file called `JOURNAL.md` to it, with this at the top:
 
 ```markdown
 Made by: @alexren
 Repository link: https://github.com/qcoral/infinite-benchy-theorem
 Total hours so far: 7
 
-- [x] I have a 3D printer or will be getting one before March 21st
+- [x] I have a 3D printer or will be getting one before January 21st
 ```
 
-**3. Add your journal to the website**
+Every time you work on your printer, write down what you did and how long it took. There's more about that on the [journaling page](/overview/journaling/).
 
-Head on over to the [config.yaml file](https://github.com/hackclub/infill/blob/main/doc_update_script/config_v3.yaml) in the repo and add your printer! It should follow this format:
+Last, add your printer to this website. Edit [config_v3.yaml](https://github.com/hackclub/infill/blob/v3-uk/doc_update_script/config_v3.yaml) on GitHub, add your printer to the bottom, and open a pull request:
 
 ```yaml
 Your Printer Name:
@@ -44,50 +43,51 @@ Your Printer Name:
     file_name: your_printer_name.md
 ```
 
-After that, you're done! Now you can move on to actually designing
+For `repository`, open your `JOURNAL.md` on GitHub, click **Raw**, and copy that link. Once your pull request is merged, your journal will show up in the sidebar and update by itself. You can start designing before that!
 
-### 2. Start designing your printer!
+## 2. Design your printer
 
-Come up with a 3D printer design! If you already have an idea in mind, great! If you don't, here's a couple prompts:
+If you already have an idea, great! If you don't, here are a couple prompts:
 
-- Solve one thing you've always hated in 90% of 3D printers you've seen
-- 3D print a new material
-- Add a feature that you've always wanted (i.e 4-axis 3D printing, a conveyor belt, etc)
-- Just make something that works a little bit better than what you already have! Nothing wrong with only making a small improvement.
+- Solve one thing you've always hated in 90% of the 3D printers you've seen
+- Print a new material
+- Add a feature you've always wanted (4-axis printing, a conveyor belt, etc)
+- Make something that works a little better than what you already have. Nothing wrong with a small improvement!
 
-For Neutrino, I wanted to do a couple things:
+Ender 3 clones and generic CoreXYs or bedslingers aren't allowed. There are more ideas, and a bunch of printers from past Infills, on the [printer ideas page](/overview/prompts/).
 
-1. Make a 3D printer that fits inside a filament box. I thought it was cool as hell.
-2. Design it so that it can be built with ENTIRELY off-the-shelf components. no CNC or laser machines required
-3. Have it be affordable. As many people as possible should be able to have that experience/
+Then pick a few goals for your design. For example, [Neutrino](https://github.com/the-openary/neutrino), the printer that inspired Infill, had three:
 
-It'll be different for every printer, but hopefully that gives an idea!
+1. Fit inside a filament box
+2. Use ENTIRELY off-the-shelf parts, no CNC or laser cutting
+3. Be cheap enough that lots of people can build one
 
-Once you have that sorted - get away to planning, 3D modelling, PCB designing, etc. Draw sketches. Post in #infill often! We're all in this together
+Once you have that sorted, go sketch, plan, and model it! Check out the [design tips](/overview/designingtips/) and [resources](/overview/resources/), and post in #infill often.
 
-(Btw: You DON'T have to design all the electronics, but I ask you design at least ONE pcb for a function of your choosing. Whether that be a display, a toolhead PCB or sometihng else!)
+## 3. Submit your design
 
-### 3. You submit your design!
+By **January 21st**, your repository needs:
 
-Submit a BOM in CSV format, complete with links of what you need to get.
+- A CAD model of your entire printer
+- A bill of materials in CSV format, with links to everything you need to buy
+- A planning document covering what your printer will do and how it fits together
 
-On top of the BOM, you'll need the following to get funded:
+The full list is on the [submission requirements page](/overview/submission-requirements/), along with how to submit.
 
-- a CAD model of your entire printer!
-- an overall planning document of what it's going to do and how it's going to fit together
+If you're approved, you'll get an HCB card grant of **$300 USD** to buy your parts. Order them right away, since they can take 2-3 weeks to arrive!
 
-If approved, you'll get an HCB Card grant of **$300 USD** for you to spend on your printer. Now's the time to buy your parts!
+## 4. Build and tune it
 
-### 4. Build the printer and tune it
+Once your parts arrive, build it! There's a rough guide on the [building page](/overview/building/).
 
-Once the parts arrive after 2-3 weeks, now it's time to build it!
+It won't work the first try. It's going to suck. Keep tuning and changing your design until a decent benchy pops out, hopefully by **March 1st**. [Ellis' Print Tuning Guide](https://ellis3dp.com/Print-Tuning-Guide/) will help a lot.
 
-It's not going to work the first try. It's going to suck. That's where the tuning comes in. Keep tuning and iterating on your design until you have a printer that works well. Eventually, a somewhat high quality benchy should pop out! That's when you know you're ready.
+## 5. Go to SMRRF
 
-### 5. Submit your print. Get flown to SMRRF.
+Submit your finished printer, then hop on a quick call to show that it works. After that, pack up! You're going to Manchester.
 
-Submit your printer. I'll hop on a call and verify you have a good machine. After that, pack up! We're heading over to Manchester
+Your lodging is covered, and you'll get a **$100 travel stipend** to help you get there. There's [need-based funding](/overview/faq/#is-travel-to-smrrf-covered) if you need more than that. SMRRF is on **March 6th-7th**, and you'll be showing off your printer at the Hack Club table.
 
 ---
 
-Hopefully that covers everything - let me know if there's something you want added!
+Got a question? Check the [FAQ](/overview/faq/) or ask in #infill.
