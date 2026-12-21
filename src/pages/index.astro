@@ -11,12 +11,15 @@ import signature from "../assets/signature.png";
 
 const youtubeId = "5G_g6yMLbMs";
 
-/* Three printer photos fanned out beside the intro.
-   With a mouse, hovering a photo for a moment lifts it out of the stack. */
+/* Three printer photos fanned out beside the intro. With a mouse, hovering a photo for a
+   moment lifts it: side photos slide out from under the middle one, so the stacking order
+   never changes and nothing clips. The frame stays put and catches the hover; only the
+   photo inside it moves, so it can't slide away from the pointer and flicker. */
+const frame = "group absolute can-hover:pointer-events-auto";
 const photo = [
-    "absolute block object-cover border-3 border-photo-border rounded-2xl shadow-xl",
-    "can-hover:pointer-events-auto can-hover:transition can-hover:duration-300 can-hover:ease-out",
-    "hover:z-3 hover:scale-110 hover:-translate-y-2 hover:shadow-2xl hover:delay-200",
+    "block size-full object-cover border-3 border-photo-border rounded-2xl shadow-xl",
+    "can-hover:transition can-hover:duration-300 can-hover:ease-out",
+    "group-hover:scale-110 group-hover:-translate-y-2 group-hover:shadow-2xl group-hover:delay-200",
     "motion-reduce:transition-none!",
 ].join(" ");
 
@@ -30,13 +33,24 @@ const step =
     "flex flex-col gap-3 border border-ink bg-card p-6 [counter-increment:step]";
 const stepTitle =
     "text-center text-xl font-semibold text-balance before:tabular-nums before:content-[counter(step)_'._']";
+
+const byline = "font-semibold text-ink underline-offset-4 hover:text-berry hover:underline";
+const footerLink = "text-white/70 underline-offset-4 hover:text-white hover:underline";
+// Hack Club requires every YSWS site to link the fulfillment bounty
+const footerLinks = [
+    { label: "Hack Club", href: "https://hackclub.com" },
+    { label: "Fulfillment bounty", href: "https://forms.hackclub.com/bounty" },
+    { label: "Code of conduct", href: "https://hackclub.com/conduct" },
+    { label: "Terms", href: "https://hackclub.com/privacy-and-terms#hack-club-standard-terms-and-conditions" },
+    { label: "Privacy policy", href: "https://hackclub.com/privacy-and-terms#hack-club-privacy-notice" },
+];
 ---
 
 <Layout>
     <!-- leave a strip of the video section visible on first load.
          Below 2xl the side gutter is narrower than the badge,
          so the intro starts under it instead of beside it. -->
-    <section class="relative flex min-h-[calc(100svh-5rem)] flex-col pt-32 pb-8 lg:pt-36 2xl:pt-28">
+    <section class="relative flex min-h-[calc(100svh-5rem)] overflow-x-clip flex-col pt-32 pb-8 lg:pt-36 2xl:pt-28">
         <a
             class="absolute top-10 left-0 w-36 lg:w-48 2xl:w-56"
             href="https://hackclub.com"
@@ -58,36 +72,33 @@ const stepTitle =
                 class="pointer-events-none relative mb-6 aspect-3/2 w-full max-w-md self-center justify-self-center lg:col-start-3 lg:w-auto lg:justify-self-stretch lg:row-start-1 lg:mb-0 lg:max-w-none xl:-mr-16 2xl:-mr-40"
                 aria-hidden="true"
             >
-                <Image
-                    class:list={[
-                        photo,
-                        "top-[15%] left-[6%] h-4/5 w-3/8 -rotate-12 can-hover:z-1 hover:-rotate-3",
-                    ]}
-                    src={photo1}
-                    alt=""
-                    widths={[240, 480]}
-                    sizes="240px"
-                />
-                <Image
-                    class:list={[
-                        photo,
-                        "top-[15%] right-[6%] h-3/4 w-3/8 rotate-12 can-hover:z-1 hover:rotate-3",
-                    ]}
-                    src={photo2}
-                    alt=""
-                    widths={[240, 480]}
-                    sizes="240px"
-                />
-                <Image
-                    class:list={[
-                        photo,
-                        "top-0 left-1/2 h-3/4 w-3/8 -translate-x-1/2 can-hover:z-2",
-                    ]}
-                    src={photo3}
-                    alt=""
-                    widths={[240, 480]}
-                    sizes="240px"
-                />
+                <div class:list={[frame, "top-[15%] left-[6%] z-1 h-4/5 w-3/8 -rotate-12"]}>
+                    <Image
+                        class:list={[photo, "group-hover:-translate-x-1/5 xl:group-hover:-translate-x-3/10 group-hover:rotate-6"]}
+                        src={photo1}
+                        alt=""
+                        widths={[240, 480]}
+                        sizes="240px"
+                    />
+                </div>
+                <div class:list={[frame, "top-[15%] right-[6%] z-1 h-3/4 w-3/8 rotate-12"]}>
+                    <Image
+                        class:list={[photo, "group-hover:translate-x-1/5 xl:group-hover:translate-x-3/10 group-hover:-rotate-6"]}
+                        src={photo2}
+                        alt=""
+                        widths={[240, 480]}
+                        sizes="240px"
+                    />
+                </div>
+                <div class:list={[frame, "top-0 left-1/2 z-2 h-3/4 w-3/8 -translate-x-1/2"]}>
+                    <Image
+                        class={photo}
+                        src={photo3}
+                        alt=""
+                        widths={[240, 480]}
+                        sizes="240px"
+                    />
+                </div>
             </div>
 
             <div class="lg:col-span-2 lg:col-start-1 lg:row-start-1">
@@ -106,9 +117,15 @@ const stepTitle =
                         sizes="360px"
                     />
                 </h1>
+                <p class="mt-3 text-base text-ink/75 md:text-lg">
+                    a YSWS by{" "}
+                    <a class={byline} href="https://hackclub.slack.com/team/U08TCSANHDX">@1mon</a>,{" "}
+                    <a class={byline} href="https://hackclub.slack.com/team/U07UK4S94KC">@aarav j</a>, and{" "}
+                    <a class={byline} href="https://hackclub.slack.com/team/U06PR6B8D37">@alexren</a>
+                </p>
                 <p class="mt-5 max-w-2xl text-lg leading-normal font-medium text-pretty md:text-2xl">
                     Design your own 3D printer from scratch. Get funding from
-                    Hack Club to build it. Go to SMRRF 2027. Due March 1st, 2027
+                    Hack Club to build it. Go to SMRRF 2027. Designs due January 21st, 2027
                 </p>
 
                 <div class="mt-6 flex flex-wrap gap-5">
@@ -262,20 +279,19 @@ const stepTitle =
         </div>
     </section>
 
-    <footer class="bg-night p-6 text-center text-white/50" id="footer">
+    <footer class="bg-night p-6 text-center text-white/70" id="footer">
         <div class="page-width">
-            <p>
-                made with ♡ by{" "}
-                <a
-                    href="https://github.com/qcoral"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-white/50 hover:text-berry font-bold"
-                >
-                    alex ren
-                </a>
-                . 2026
-            </p>
+            <ul class="flex list-none flex-wrap justify-center gap-x-6 gap-y-2 p-0 text-base">
+                {
+                    footerLinks.map(({ label, href }) => (
+                        <li>
+                            <a class={footerLink} href={href}>
+                                {label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
         </div>
     </footer>
 </Layout>

@@ -6,9 +6,16 @@ import "../styles/global.css";
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title = "Infill" } = Astro.props;
+const {
+  title = "Infill",
+  description = "Design your own 3D printer from scratch, get funding from Hack Club to build it, and bring it to SMRRF 2027 in Manchester.",
+} = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/images/og.jpg", Astro.site);
 ---
 
 <!doctype html>
@@ -21,6 +28,18 @@ const { title = "Infill" } = Astro.props;
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Infill" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Infill, UK edition: design your own 3D printer from scratch" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="min-h-screen font-sans text-ink selection:bg-berry selection:text-white">
     <slot />

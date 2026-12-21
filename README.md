@@ -1,6 +1,6 @@
 # Infill
 
-[orchard.hackclub.com](https://orchard.hackclub.com)
+[uk.infill.hackclub.com](https://uk.infill.hackclub.com)
 
 Infill is a Hack Club YSWS: design your own 3D printer from scratch, get a grant for the parts, build and tune it until it prints, then bring it to the expo. This branch is the 2027 UK edition (v3).
 

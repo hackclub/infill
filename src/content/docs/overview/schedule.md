@@ -1,22 +1,13 @@
 ---
 title: Timeline and schedule
 description: How we're going to make it to SMRRF
-sidebar:
-    order: 2
 ---
 
-**Dec 10: Kickoff**
-Event launched! Here you are.
-
-**Jan 21st: Finish your design**
-Design should be finished by this point. Order the parts ASAP.
-
-**Feb 14th: Parts should arrive**
-All your parts should've arrived by now. You'll need the 2-3 weeks to tune and continue working on your printer.
-
-**March 1st: Printer needs to be fully tuned**
-Your benchy should work by now!
-
-**March 5th: Fly to SMRRF**
-
-The big moment! I hope to see you there! Fly into SMRRF.
+| Date | What | What to do |
+| --- | --- | --- |
+| **Dec&nbsp;10th** | Kickoff | Infill launched! [Get started](/overview/getting-started/) on your design. |
+| **Jan&nbsp;21st** | Designs due | Finish your design and [submit it](/overview/submission-requirements/), then order your parts ASAP. |
+| **Feb&nbsp;14th** | Parts should arrive | Spend the next 2-3 weeks [building](/overview/building/) and tuning your printer. |
+| **March&nbsp;1st** | Printer fully tuned | Your benchy should work by now! |
+| **March&nbsp;5th** | Fly to SMRRF | The big moment! |
+| **March&nbsp;6&#8209;7th** | SMRRF 2027 | Show off your printer at [SMRRF](https://sanjaymortimerfoundation.org/smrrf2027), in the Dalton Building at Manchester Metropolitan University. |
