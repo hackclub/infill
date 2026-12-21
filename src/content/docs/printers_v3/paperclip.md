@@ -1,0 +1,26 @@
+---
+title: "paperclip"
+description: "A USB-C powered, dual supply, mini 3D printer!"
+project_name: "paperclip"
+repository: "https://raw.githubusercontent.com/M0HID/paperclip/refs/heads/main/journal.md"
+---
+Made by: @m0hid
+Repository link: https://github.com/M0HID/paperclip
+Total hours so far: 0
+
+- [x] I have a 3D printer or will be getting one before March 21st
+
+### Day 1:
+Planned out how this printer is going to get put together
+
+Want to make it powered by USB-C, so i'll use a [CH224a](https://www.lcsc.com/datasheet/C42459160.pdf) IC to handle 100w pd negotiation. 100w might not be enough for a heated bed so i'll add in another way of powering the printer using a separate power supply. The Meanwell LOP-300 series seems nice for my use case.
+
+Going to make a PCB that has 2 inputs:
+  100w (20V, 5A) from the USB-C input
+  300w (24V, 12.5A) from the PSU.
+It then outputs either 20 or 24V to the mainboard (probably an SKR pico since its cheap)
+The PCB also needs an STM32 on board, which connects to the raspberry pi running Klipper via USB-C. This is so the pi knows which power source is connected, and whether to power up the heated bed or not.
+The STM32 is perfect for this since it has an onboard ADC and is really cheap.
+
+Here's a diagram of the data/power flow through the printer:
+<img width="1538" height="859" alt="image" src="https://github.com/user-attachments/assets/a811a80b-94cd-45ae-8db3-c4035d895e25" />
