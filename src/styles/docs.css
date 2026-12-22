@@ -266,3 +266,21 @@ main > .content-panel:last-child {
 .sl-markdown-content .starlight-aside__icon {
   display: none;
 }
+
+/* ---------- photos with captions ---------- */
+
+.sl-markdown-content figure:not(.expressive-code figure) {
+  max-width: 34rem;
+}
+
+.sl-markdown-content figure:not(.expressive-code figure) img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: 5px;
+}
+
+.sl-markdown-content figcaption:not(.expressive-code figcaption) p {
+  margin-top: 0.4rem;
+  font-size: var(--sl-text-sm);
+}

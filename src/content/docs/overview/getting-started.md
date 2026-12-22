@@ -56,6 +56,18 @@ If you already have an idea, great! If you don't, here are a couple prompts:
 
 Ender 3 clones and generic CoreXYs or bedslingers aren't allowed. There are more ideas, and a bunch of printers from past Infills, on the [printer ideas page](/overview/prompts/).
 
+<figure>
+
+![CAD model of a printer gantry above a round bed](../../../assets/docs/cad-gantry.jpg)
+
+<figcaption>
+
+The gantry and bed for [Moron](/printers_v2/moron/), which has a round bed that spins
+
+</figcaption>
+
+</figure>
+
 Then pick a few goals for your design. For example, [Neutrino](https://github.com/the-openary/neutrino), the printer that inspired Infill, had three:
 
 1. Fit inside a filament box
@@ -78,11 +90,35 @@ If you're approved, you'll get an HCB card grant of **$300 USD** to buy your par
 
 ## 4. Build and tune it
 
+<figure>
+
+![A desk covered in printer parts, tools and electronics](../../../assets/docs/workbench.jpg)
+
+<figcaption>
+
+Putting together the parts for [Billig](/printers_v1/billig/)
+
+</figcaption>
+
+</figure>
+
 Once your parts arrive, build it! There's a rough guide on the [building page](/overview/building/).
 
 It won't work the first try. It's going to suck. Keep tuning and changing your design until a decent benchy pops out, hopefully by **March 1st**. [Ellis' Print Tuning Guide](https://ellis3dp.com/Print-Tuning-Guide/) will help a lot.
 
 ## 5. Go to SMRRF
+
+<figure>
+
+![Studprint, a 3D printer built out of LEGO, on a table at RMRRF with a sign about it](../../../assets/docs/studprint-rmrrf.jpg)
+
+<figcaption>
+
+[Studprint](/printers_v2/studprint/) at the Hack Club table at RMRRF 2026 in Colorado
+
+</figcaption>
+
+</figure>
 
 Submit your finished printer, then hop on a quick call to show that it works. After that, pack up! You're going to Manchester.
 

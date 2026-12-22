@@ -6,7 +6,14 @@ import photo2 from "../assets/hero/right.png";
 import photo3 from "../assets/hero/center.png";
 import ukEdition from "../assets/uk-edition.png";
 import tuneImage from "../assets/steps/tune.png";
-import expoImage from "../assets/steps/expo.png";
+import expoImage from "../assets/steps/expo.jpg";
+import designImage from "../assets/docs/cad-gantry.jpg";
+import communityImage from "../assets/community/group.jpg";
+import dinnerImage from "../assets/community/dinner.jpg";
+import bucEesImage from "../assets/community/buc-ees.jpg";
+import printersImage from "../assets/community/printers.jpg";
+import guitarImage from "../assets/community/guitar-crop.jpg";
+import sunsetImage from "../assets/community/sunset.jpg";
 import signature from "../assets/signature.png";
 
 const youtubeId = "5G_g6yMLbMs";
@@ -35,6 +42,15 @@ const stepTitle =
     "text-center text-xl font-semibold text-balance before:tabular-nums before:content-[counter(step)_'._']";
 
 const byline = "font-semibold text-ink underline-offset-4 hover:text-berry hover:underline";
+// the first two are group photos, so they get wider spots in the strip
+const stripPhotos = [
+    { src: dinnerImage, alt: "Hack Clubbers taking a selfie around a table of fries and drinks at Raising Cane's" },
+    { src: bucEesImage, alt: "Four Hack Clubbers posing with the Buc-ee's beaver mascot" },
+    { src: printersImage, alt: "A teal 3D printer next to Studprint, a printer made of LEGO" },
+    { src: guitarImage, alt: "An orange 3D printed guitar on display at RMRRF" },
+    { src: sunsetImage, alt: "Two people by a bench under a tree, watching the sunset over a lake" },
+];
+
 const footerLink = "text-white/70 underline-offset-4 hover:text-white hover:underline";
 // Hack Club requires every YSWS site to link the fulfillment bounty
 const footerLinks = [
@@ -189,12 +205,19 @@ const footerLinks = [
             </div>
 
             <!-- two short cards stacked on the left, two tall ones beside them; one column on phones -->
-            <ol class="mt-10 grid list-none gap-8 p-0 [counter-reset:step] md:grid-flow-col md:grid-cols-3 md:grid-rows-2 lg:col-span-3">
+            <ol class="mt-10 grid list-none gap-8 p-0 [counter-reset:step] md:grid-flow-col md:grid-cols-3 md:grid-rows-[auto_auto] lg:col-span-3">
                 <li class={step}>
                     <h2 class={stepTitle}>Design a 3D printer</h2>
                     <p class="text-center text-lg text-pretty">
                         Design a custom 3D printer from scratch
                     </p>
+                    <Image
+                        class="block h-48 w-full object-cover md:h-32"
+                        src={designImage}
+                        alt=""
+                        widths={[266, 532]}
+                        sizes="266px"
+                    />
                 </li>
                 <li class={step}>
                     <h2 class={stepTitle}>Get funding to build it</h2>
@@ -224,8 +247,8 @@ const footerLinks = [
                         class="block h-0 min-h-48 w-full flex-1 object-cover md:min-h-12"
                         src={expoImage}
                         alt=""
-                        widths={[266]}
-                        sizes="247px"
+                        widths={[400, 800, 1200]}
+                        sizes="600px"
                     />
                 </li>
             </ol>
@@ -277,6 +300,44 @@ const footerLinks = [
                 />
             </aside>
         </div>
+    </section>
+
+    <section class="py-16 lg:py-20" id="community">
+        <div class="page-width grid items-center gap-8 lg:grid-cols-5 lg:gap-12">
+            <Image
+                class="block h-auto w-full rounded-2xl border-3 border-photo-border shadow-xl lg:col-span-3"
+                src={communityImage}
+                alt="Eight Hack Clubbers with their arms around each other at RMRRF, and one lying on the floor in front of them"
+                widths={[480, 800, 1200, 1600]}
+                sizes="(min-width: 1024px) 640px, 100vw"
+            />
+            <div class="flex flex-col gap-4 text-lg leading-normal lg:col-span-2 md:text-xl">
+                <h2 class="text-3xl font-semibold md:text-4xl">Meet everyone else</h2>
+                <p>
+                    Everyone in #infill is designing a weird printer too. Post your progress, ask for help, and
+                    complain when your prints fail.
+                </p>
+                <p>
+                    Then you get to meet up in Manchester, show off your printers, and get dinner together. These
+                    are from RMRRF 2026!
+                </p>
+            </div>
+        </div>
+        <ul class="page-width mt-8 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-[3fr_3fr_2fr_2fr_2fr] lg:mt-12">
+            {
+                stripPhotos.map(({ src, alt }) => (
+                    <li class="max-md:first:col-span-2">
+                        <Image
+                            class="block h-40 w-full rounded-lg object-cover md:h-48"
+                            src={src}
+                            alt={alt}
+                            widths={[400, 700, 1000]}
+                            sizes="(min-width: 768px) 300px, 100vw"
+                        />
+                    </li>
+                ))
+            }
+        </ul>
     </section>
 
     <footer class="bg-night p-6 text-center text-white/70" id="footer">

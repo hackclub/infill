@@ -28,6 +28,18 @@ With Infill, you're going to need to design the following parts:
 - Electronics setup (what parts you want and how to arrange them)
 - Frame
 
+<figure>
+
+![Two toolheads side by side, each with an extruder, hotend and fans](../../../assets/docs/toolheads.jpg)
+
+<figcaption>
+
+Two of the toolheads from [Ender X4](/printers_v1/ender_x4/)
+
+</figcaption>
+
+</figure>
+
 Each part will take a good amount of research, compromise, and iteration.
 
 
@@ -44,6 +56,30 @@ Each part will take a good amount of research, compromise, and iteration.
 - Look at existing 3D printer designs and see what they do and how they come together. SO many of them are open source, so it's really useful. It's *a lot* of research.
     - Once you have an idea w/ sketches, approx measurements, etc, then you can start your CAD model! It'll take a lot of trial and error. Neutrino had over 160 save files
 - You can reuse 3D models for off-the-shelf components from other projects to avoid redesigning them (screws, linear rails, etc).
+
+<figure>
+
+![A mind map with branches for the gantry, frame, bed, electronics and toolhead](../../../assets/docs/mind-map.jpg)
+
+<figcaption>
+
+The mind map for [Moron](/printers_v2/moron/)
+
+</figcaption>
+
+</figure>
+
+<figure>
+
+![CAD model of a printer frame with two beds](../../../assets/docs/cad-frame.jpg)
+
+<figcaption>
+
+An early CAD model of [Billig](/printers_v1/billig/)
+
+</figcaption>
+
+</figure>
 
 ## Finding 3D models of parts
 Most of the time, you can get 3D models for parts like linear rails, extrusions, etc from other [3D printer models](/overview/resources/#3d-models).
