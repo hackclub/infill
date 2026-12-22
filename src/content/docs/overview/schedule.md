@@ -3,6 +3,18 @@ title: Timeline and schedule
 description: How we're going to make it to SMRRF
 ---
 
+<figure>
+
+![The Hack Club table with printers on it in a big event hall](../../../assets/docs/rmrrf-hall.jpg)
+
+<figcaption>
+
+Setting up the Hack Club table at RMRRF 2026
+
+</figcaption>
+
+</figure>
+
 | Date | What | What to do |
 | --- | --- | --- |
 | **Dec&nbsp;10th** | Kickoff | Infill launched! [Get started](/overview/getting-started/) on your design. |

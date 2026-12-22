@@ -9,12 +9,36 @@ Try to get one bad benchy out before you mess with speed or extra features.
 
 ## Before your parts arrive
 
+<figure>
+
+![A pile of orange printed parts next to a box of hardware](../../../assets/docs/printed-parts.jpg)
+
+<figcaption>
+
+Printed parts for [Billig](/printers_v1/billig/)
+
+</figcaption>
+
+</figure>
+
 - Print all your printed parts, plus spares of the small ones
 - Get hex keys, wire strippers, a multimeter (a cheap one is fine), and a crimping tool that matches your connectors
 - Practice crimping on some spare wire. Your first few are going to suck
 - Start on your firmware config. You can write most of it without the printer
 
 ## 1. Build the frame
+
+<figure>
+
+![A rectangular frame made of black aluminum extrusion with orange printed corners](../../../assets/docs/frame.jpg)
+
+<figcaption>
+
+The frame for [Billig](/printers_v1/billig/)
+
+</figcaption>
+
+</figure>
 
 Take your time on this one, because a crooked frame messes up everything you bolt to it.
 
@@ -26,11 +50,35 @@ The [Voron mechanical assembly tips](https://docs.vorondesign.com/build/mechanic
 
 ## 2. Add the motion system
 
+<figure>
+
+![Linear rails, rods and extrusions on a workbench](../../../assets/docs/axes.jpg)
+
+<figcaption>
+
+The axes for [Ducc-it](/printers_v1/ducc-it/), before they went on the frame
+
+</figcaption>
+
+</figure>
+
 Put in your rails, belts, and motors, then move each axis by hand before you wire anything. If something binds or feels rough, fix that first.
 
 Make sure your pulleys are tight on the motor shafts, or your layers will shift. Leave some extra belt at the ends too, so you can redo it if you need to.
 
 ## 3. Wire it up
+
+<figure>
+
+![Two control boards in orange printed mounts with wires plugged in](../../../assets/docs/wiring.jpg)
+
+<figcaption>
+
+Wiring on [Billig](/printers_v1/billig/)
+
+</figcaption>
+
+</figure>
 
 Label both ends of every wire, and leave slack for anything that moves.
 
@@ -48,6 +96,18 @@ For motors and electronics:
 
 ### Mains power
 
+<figure>
+
+![A power socket and switch in a purple printed mount on a printer frame](../../../assets/docs/power-inlet.jpg)
+
+<figcaption>
+
+The power socket and switch on [Ender X4](/printers_v1/ender_x4/)
+
+</figcaption>
+
+</figure>
+
 The easiest option is a sealed power supply, like a laptop charger, since you don't have to do any mains wiring.
 
 If you're wiring up your own:
@@ -62,6 +122,18 @@ The [RepRap safety page](https://reprap.org/wiki/Safety) goes into more detail.
 
 ## 4. Install your firmware
 
+<figure>
+
+![A Raspberry Pi with heatsinks on a printed mount](../../../assets/docs/raspberry-pi.jpg)
+
+<figcaption>
+
+The Raspberry Pi for [Ender X4](/printers_v1/ender_x4/)
+
+</figcaption>
+
+</figure>
+
 [Klipper](https://www.klipper3d.org/Installation.html) is really popular for custom printers, but you'll need a Raspberry Pi or something similar to run it. If you don't have one, [Marlin](https://marlinfw.org/) runs on just the board.
 
 Klipper has [example configs](https://github.com/Klipper3d/klipper/tree/master/config) for a ton of boards. Find yours and edit it to match your printer.
@@ -75,6 +147,18 @@ Then go through Klipper's [configuration checks](https://www.klipper3d.org/Confi
 Do all of them before you try homing. If an endstop isn't working, the printer will just ram into itself.
 
 ## 6. Print a benchy
+
+<figure>
+
+![A green benchy on the bed of a homemade printer](../../../assets/docs/benchy.jpg)
+
+<figcaption>
+
+A benchy printed on [Ducc-it](/printers_v1/ducc-it/)
+
+</figcaption>
+
+</figure>
 
 Use PLA and go slow. Get your [first layer](https://ellis3dp.com/Print-Tuning-Guide/articles/first_layer_squish.html) looking good first, then go through the rest of [Ellis' Print Tuning Guide](https://ellis3dp.com/Print-Tuning-Guide/).
 
