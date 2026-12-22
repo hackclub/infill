@@ -6,11 +6,13 @@ repository: "https://raw.githubusercontent.com/M0HID/paperclip/refs/heads/main/j
 ---
 Made by: @m0hid
 Repository link: https://github.com/M0HID/paperclip
-Total hours so far: 0
+Total hours so far: 7
 
 - [x] I have a 3D printer or will be getting one before March 21st
 
 ### Day 1:
+Hours: 3
+
 Planned out how this printer is going to get put together
 
 Want to make it powered by USB-C, so i'll use a [CH224a](https://www.lcsc.com/datasheet/C42459160.pdf) IC to handle 100w pd negotiation. 100w might not be enough for a heated bed so i'll add in another way of powering the printer using a separate power supply. The Meanwell LOP-300 series seems nice for my use case.
@@ -24,3 +26,12 @@ The STM32 is perfect for this since it has an onboard ADC and is really cheap.
 
 Here's a diagram of the data/power flow through the printer:
 <img width="1538" height="859" alt="image" src="https://github.com/user-attachments/assets/a811a80b-94cd-45ae-8db3-c4035d895e25" />
+
+
+### Day 2:
+Hours: 4
+
+Today I started work on the power board. I setup both inputs of the board, the 24V from the PSU, and the 20V from USB-C. I also added MOSFETs which block reverse flow of the current and stop the power supplies from being damaged if one sends power into the other.
+
+PCB so far:
+<img width="1862" height="966" alt="image" src="https://github.com/user-attachments/assets/f9ccd2d9-338e-468b-8e63-7521ee9ec581" />
