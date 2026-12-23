@@ -35,3 +35,11 @@ Today I started work on the power board. I setup both inputs of the board, the 2
 
 PCB so far:
 <img width="1862" height="966" alt="image" src="https://github.com/user-attachments/assets/f9ccd2d9-338e-468b-8e63-7521ee9ec581" />
+
+### Day 3:
+Hours: 2
+
+Added in the STM32 and the voltage divider it uses to sense which power supply is being used. Also selected footprints to use for each component. Some of the capacitors I wanted were out of stock on LCSC at a 0603 size so I had to get the next size up. The price of the components used in this board aren't looking very cheap atm so I might need to go back and change some stuff, but this should be it for the schematic. 
+
+<img width="1631" height="1457" alt="image" src="https://github.com/user-attachments/assets/978dc3ef-2fc6-41f8-83b3-1a20a036652d" />
+<img width="1422" height="1282" alt="image" src="https://github.com/user-attachments/assets/58d3c66f-6c11-4401-8460-883a35c80562" />
