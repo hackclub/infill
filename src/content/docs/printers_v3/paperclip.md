@@ -43,3 +43,12 @@ Added in the STM32 and the voltage divider it uses to sense which power supply i
 
 <img width="1631" height="1457" alt="image" src="https://github.com/user-attachments/assets/978dc3ef-2fc6-41f8-83b3-1a20a036652d" />
 <img width="1422" height="1282" alt="image" src="https://github.com/user-attachments/assets/58d3c66f-6c11-4401-8460-883a35c80562" />
+
+## Day 4:
+Hours: 4
+
+Started work on the CAD for the hotend. I designed the hotend mount which has space for the part cooling fans and the hotend fan, and also 2 ducts for each side.
+I'm actually modelling in screws since I didn't last time and ended up getting very confused about which screws to use...
+| <img width="1004" height="892" alt="image" src="https://github.com/user-attachments/assets/760647cc-0552-44b8-b8b2-bfa003458160" /> | <img width="777" height="1118" alt="image" src="https://github.com/user-attachments/assets/16f73ead-ed36-42bf-8605-e4da1f09b02e" /> |
+|-------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------:|
+| <img width="1050" height="451" alt="image" src="https://github.com/user-attachments/assets/3946a925-2bb9-4131-b437-cad3e75ad4bd" /> |                                                                                                                                     |
