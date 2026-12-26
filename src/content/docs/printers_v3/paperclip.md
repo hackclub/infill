@@ -52,3 +52,12 @@ I'm actually modelling in screws since I didn't last time and ended up getting v
 | <img width="1004" height="892" alt="image" src="https://github.com/user-attachments/assets/760647cc-0552-44b8-b8b2-bfa003458160" /> | <img width="777" height="1118" alt="image" src="https://github.com/user-attachments/assets/16f73ead-ed36-42bf-8605-e4da1f09b02e" /> |
 |-------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------:|
 | <img width="1050" height="451" alt="image" src="https://github.com/user-attachments/assets/3946a925-2bb9-4131-b437-cad3e75ad4bd" /> |                                                                                                                                     |
+
+## Day 5:
+Hours: 2
+
+Didnt have much time to work on the printer today,
+I looked at the CADs of different printers to see how they mount the hotend assembly to the X axis, since I had no idea. I started work on mounting it to the carriage, leaving space between the extrusion and the hotend assembly for a belt clamp.
+
+<img width="1242" height="1249" alt="image" src="https://github.com/user-attachments/assets/160840c9-e217-4512-9ce4-7c17feec77ae" />
+
