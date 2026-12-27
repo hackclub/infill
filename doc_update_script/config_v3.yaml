@@ -11,3 +11,9 @@ paperclip:
     description: "A USB-C powered, dual supply, mini 3D printer!"
     repository: "https://raw.githubusercontent.com/M0HID/paperclip/refs/heads/main/journal.md"
     file_name: paperclip.md
+
+idk sla:
+    title: "idk sla"
+    description: "Just a cute (not so) lil SLA/MSLA 3d printer that only uses 1 non 3d printed frame part."
+    repository: "https://raw.githubusercontent.com/bobert3d/idk-sla/refs/heads/main/JOURNAL.md"
+    file_name: idk-sla.md
