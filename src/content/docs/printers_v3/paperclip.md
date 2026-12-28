@@ -61,3 +61,42 @@ I looked at the CADs of different printers to see how they mount the hotend asse
 
 <img width="1242" height="1249" alt="image" src="https://github.com/user-attachments/assets/160840c9-e217-4512-9ce4-7c17feec77ae" />
 
+## Day 6:
+Hours: 9
+
+Today I did a lot of work on Paperclip.
+
+I designed the carriage plate, in a triangle shape to keep it strong. I added mounts for 2 linear rail carriages on the left and right side (Z axis), and a lead screw nut
+
+Found and added a belt levelling kit to my cad
+
+Compared MGN9H and MGN9C carriages, ended up picking MGN9H because they are longer and more stable. Might go back and change this as it would allow me to reduce my overall volume but we will see.
+
+Experimented with using a belted Z axis instead of a lead screw.
+
+This idea appealed to me because I wouldn't need any electronics under the bed.
+
+Compared extrusion pricing on aliexpress, JLCMC, and 123-3d.com. Will probably go with JLC since they are very cheap and i can bundle screws etc in the same order, however 123-3d is a close runner up
+
+Placed the gantry parts including the motors, rails, extrusionss.
+
+Designed a joint which joins the X and Y axes.
+
+Found a better extrusion on JLCMC which has a 2.5mm center hole instead of 3.3mm.
+
+Locked both Y rails to their extrusions and made the necessary joints that allowed the toolhead to move in both dimensions without moving the Y rails.
+
+Still need to adjust the gearing of the z axis belt.
+
+Here's some photos:
+<table>
+  <tr>
+    <td><img width="300" alt="image" src="https://github.com/user-attachments/assets/7e42a827-cff9-4648-a2d0-859f0d0b04e6" /></td>
+    <td><img width="300" alt="image" src="https://github.com/user-attachments/assets/1292de70-b3c3-49e2-bf2d-a9e615e70704" /></td>
+    <td rowspan="2"><img width="280" alt="image" src="https://github.com/user-attachments/assets/a92a104f-58fd-417e-bf0c-3477619602c3" /></td>
+  </tr>
+  <tr>
+    <td><img width="300" alt="image" src="https://github.com/user-attachments/assets/d743f906-65d7-4d1a-ba3c-15764dcf40c2" /></td>
+    <td><img width="300" alt="image" src="https://github.com/user-attachments/assets/eb11f780-dcd1-4358-994e-bb591a435238" /></td>
+  </tr>
+</table>
