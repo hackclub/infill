@@ -17,3 +17,8 @@ idk sla:
     description: "Just a cute (not so) lil SLA/MSLA 3d printer that only uses 1 non 3d printed frame part."
     repository: "https://raw.githubusercontent.com/bobert3d/idk-sla/refs/heads/main/JOURNAL.md"
     file_name: idk-sla.md
+Excelsior:
+    title: "Excelsior"
+    description: "A 3d printer that can also CNC"
+    repository: "https://raw.githubusercontent.com/minions8/Excelsior/refs/heads/main/JOURNAL.md
+    file_name: Excelsior.md
