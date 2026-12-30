@@ -5,7 +5,9 @@ project_name: "paperclip"
 repository: "https://raw.githubusercontent.com/M0HID/paperclip/refs/heads/main/journal.md"
 ---
 Made by: @m0hid
+
 Repository link: https://github.com/M0HID/paperclip
+
 Total hours so far: 7
 
 - [x] I have a 3D printer or will be getting one before March 21st
@@ -100,3 +102,14 @@ Here's some photos:
     <td><img width="300" alt="image" src="https://github.com/user-attachments/assets/eb11f780-dcd1-4358-994e-bb591a435238" /></td>
   </tr>
 </table>
+
+## Day 5:
+Hours: 5
+
+Today I realised a pretty big issue with my gantry. The X rail was in line with the top extrusions of my frame, which meant that there wasnt an easy way of getting a belt to the toolhead. I looked at some other CoreXY printers to see what they did, and decided to move my rail 15mm upwards so there would be a space for the belt. This maent however that I had to redesign the XY mount which attaches the X axis to the Y axis rails.
+
+
+| | |
+|---|---|
+| <img width="450" src="https://github.com/user-attachments/assets/e2c43ec9-6810-4835-ad7e-3b809c39543e" /> | <img width="450" src="https://github.com/user-attachments/assets/e876ef9b-9ffb-4d7c-9a34-f01bc0a614a2" /> |
+| <img width="450" src="https://github.com/user-attachments/assets/044143a4-6280-460a-a0b7-49b91d7e6eed" /> | <img width="450" src="https://github.com/user-attachments/assets/200b619b-f452-48aa-9b39-d37a403e49d2" /> |
