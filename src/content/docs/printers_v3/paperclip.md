@@ -113,3 +113,14 @@ Today I realised a pretty big issue with my gantry. The X rail was in line with 
 |---|---|
 | <img width="450" src="https://github.com/user-attachments/assets/e2c43ec9-6810-4835-ad7e-3b809c39543e" /> | <img width="450" src="https://github.com/user-attachments/assets/e876ef9b-9ffb-4d7c-9a34-f01bc0a614a2" /> |
 | <img width="450" src="https://github.com/user-attachments/assets/044143a4-6280-460a-a0b7-49b91d7e6eed" /> | <img width="450" src="https://github.com/user-attachments/assets/200b619b-f452-48aa-9b39-d37a403e49d2" /> |
+
+## Day 6:
+Hours: 5
+
+Started work on the belt path. Made some brackets which hold idlers for the belts. Also finished up some work on the XY joints and mirrored it to the other side. It wasn't an exact mirror since the 2 idlers had to swap their positions but i fixed that.
+
+Pics:
+| | | |
+|---|---|---|
+| <img width="1060" height="827" alt="image" src="https://github.com/user-attachments/assets/47fd0964-8d41-4d6d-9c87-260fa4bdd8c1" /> | <img width="1030" height="948" alt="image" src="https://github.com/user-attachments/assets/ee4b04d3-e3ea-4071-81d2-92a1f4ce255f" /> | <img width="913" height="1139" alt="image" src="https://github.com/user-attachments/assets/b75d920e-dea9-4be3-8dd4-8f3e2ca0f4e8" /> |
+
