@@ -124,3 +124,17 @@ Pics:
 |---|---|---|
 | <img width="1060" height="827" alt="image" src="https://github.com/user-attachments/assets/47fd0964-8d41-4d6d-9c87-260fa4bdd8c1" /> | <img width="1030" height="948" alt="image" src="https://github.com/user-attachments/assets/ee4b04d3-e3ea-4071-81d2-92a1f4ce255f" /> | <img width="913" height="1139" alt="image" src="https://github.com/user-attachments/assets/b75d920e-dea9-4be3-8dd4-8f3e2ca0f4e8" /> |
 
+## Day 7:
+Hours: 8
+
+Today I designed a lot of the parts which needed to be printed for the gantry:
+
+| What I did | Image |
+| :--- | :---: |
+| Redesigned the belt path so that the belts would be stacked and in line at the toolhead, they were next to each other before. | <img width="350" alt="1_belt_path" src="https://github.com/user-attachments/assets/c480ed8d-8696-43fd-90c1-6a4e86d9f599" /> |
+| Re-made the idler mount at the end of the Y axis to allow for tensioning the belt. Took some inspiration from the Tulip v0 gantry for this. | <img width="350" alt="2b_idler_tensioner_lid_off" src="https://github.com/user-attachments/assets/92511df1-8bd6-4f3f-a0ff-298f67a1a01e" /><br><img width="350" alt="2a_idler_mount" src="https://github.com/user-attachments/assets/6f68d381-7ec4-4676-b6d4-83fa045b5a1b" /> |
+| Created a mount for the CoreXY motors, and its idlers. Added some screw holes so that it could attach to the frame in different spots. | <img width="350" alt="3a_motor_mount" src="https://github.com/user-attachments/assets/0124a9ad-53bf-4ef3-8f87-c9af5a919b9e" /> |
+| Moved the Z axis inside the frame, since before the bed could not reach the hotend tip. | - |
+| Redesigned the belted Z drive to use a pancake motor and a 3:1 reduction using pulleys. | <img width="350" alt="6b_z_drive_gears" src="https://github.com/user-attachments/assets/d4cae254-c3b1-4325-bad8-deb60cc0489a" /> |
+| Added belt clamps to the toolhead, this took some time to come up with the design for but I think this should work. | <img width="350" alt="7a_belt_clamp_from_below" src="https://github.com/user-attachments/assets/aa3d5ac3-59b6-43b3-95fa-bcba29ab840c" /> |
+| Continued work on my BOM. | <img width="350" alt="BOM progress" src="https://github.com/user-attachments/assets/dff78988-38c4-4349-8eeb-3cec1cb9dae8" /> |
